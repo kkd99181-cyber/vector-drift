@@ -528,7 +528,7 @@ const UPGRADES = [
   { id: 'speed', name: '기동력', rar: 'c', max: 3, label: '최대 속도', val: l => pct(1 + C_UP.speed * l) },
   { id: 'tough', name: '단단한 막', rar: 'r', max: 2, label: '충격파가 적 처치 · 무적', val: l => (CONFIG.player.invuln + C_UP.tough * l).toFixed(1) + '초' },
   { id: 'twin', name: '쌍발', rar: 'l', max: 2, label: '아이템이 두 번 터질 확률', val: l => pct(C_UP.twin[l]) },
-  { id: 'reserve', name: '예비 보호막', rar: 'l', max: 1, label: '스테이지 시작 보호막', val: l => l ? '1겹 보장' : '없음' },
+  { id: 'reserve', name: '예비 보호막', rar: 'l', max: 1, label: '스테이지 시작마다 보호막', val: l => l ? '+1겹' : '없음' },
   { id: 'shard', item: 'frost', name: '파편 증식', rar: 'c', max: 4, label: '얼음 파편', val: l => IT.frost.n + C_UP.shard * l + '개' },
   { id: 'cold', item: 'frost', name: '혹한', rar: 'r', max: 2, label: '깨질 때 주변도 동결 · 동결', val: l => IT.frost.freeze + C_UP.cold * l + '초' },
   { id: 'novas', item: 'nova', name: '연쇄 노바', rar: 'r', max: 2, label: '추가 폭발', val: l => l + '회' },
@@ -1885,12 +1885,13 @@ function show(state) {
 }
 function newRun() {
   Object.assign(G, { stage: 1, score: 0, kills: 0, runT: 0, lv: 1, xp: 0, pend: 0, up: {}, runCombo: 0, frozen: 0, chainBest: 0, cleared: [], noHit: false, running: true, runId: Date.now().toString(36) + floor(rnd(1e6)).toString(36) });
-  P.shield = 0; P.x = W / 2; P.y = H * .6; P.ang = -Math.PI / 2; calcStats(); beginStage(1);
+  P.shield = 0; calcStats(); beginStage(1);
 }
 function beginStage(n) {
   for (const p of [EP, BP, PP, RP, SP, TP, IP, MP, NP, LP, FP, DP, BM, WL, ST, VP, WV, XP]) p.clear();
   Object.assign(G, { stage: n, phase: 'wave', stageT: 0, spawnT: 1, stageScore: 0, stageKills: 0, combo: 0, comboT: 0, maxCombo: 0, hits: 0, tokenT: 2.5, sinceItem: 0, forceT: 0, slow: 0, ram: 0, decoy: null, blade: 0, bladeN: 0, laser: 0, mine: 0, stop: 0, shake: 0, dark: 0, xpBonus: 0 });
-  G.queue.length = 0; boss = null; P.dead = false; P.inv = 0; P.vx = P.vy = 0; resetTrail(trail); if (S.reserve && P.shield === 0) P.shield = 1; HUD.force();
+  G.queue.length = 0; boss = null; P.dead = false; P.inv = 0; P.vx = P.vy = 0; P.x = W / 2; P.y = H / 2; P.ang = 0; resetTrail(trail);       // 스테이지마다 화면 한가운데에서 시작
+  if (S.reserve) P.shield = min(CONFIG.player.maxShield, P.shield + 1); HUD.force();                    // 예비 보호막: 스테이지 시작마다 한 겹 더 (최대 3겹)
   const E = CONFIG.enemies, fresh = Object.entries(E).filter(([t, d]) => d.stage === n && d.w), it = ITEM_IDS.filter(i => IT[i].stage === n && n > 1);
   const act = { 11: ['2막', '강화된 보스들이 돌아와요'], 21: ['3막', '보스 둘이 하나로 합쳐져요'] }[n];
   calibrate('STAGE ' + n, (act ? [`<div style="color:#FFD84D"><span>${act[0]}</span>${act[1]}</div>`] : []).concat(n === CONFIG.elite.from ? ['<div style="color:#FFFFFF"><span>새 적</span>단단한 적</div>'] : []).concat(fresh.map(([, d]) => `<div style="color:${d.color}"><span>새 적</span>${d.name}</div>`).concat(it.map(i => `<div style="color:${IT[i].color}"><span>새 아이템</span>${svg(i)}${IT[i].name}</div>`))).join(''));
