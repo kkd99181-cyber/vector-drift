@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vector Drift</title>
-<meta name="claude:search" content="Vector Drift is a landscape survival action game with roguelike upgrades. The player steers a glowing arrow by tilting the phone, dragging a finger, or using keys or the mouse, dodges swarms of neon shapes and picks up hexagon items that clear the screen. Ten three-minute stages each end in a boss, and credits unlock colors, costumes and trails. Dark grid background, mint arrow, coral and magenta enemies. Korean interface; also a tilt game, bullet-heaven or arena survivor.">
+<meta name="claude:search" content="Vector Drift is a landscape survival action game with roguelike upgrades. The player steers a glowing arrow by tilting the phone, dragging a finger, or holding the mouse button, dodges swarms of neon shapes and picks up hexagon items that clear the screen. Ten three-minute stages each end in a boss, and credits unlock colors, costumes and trails. Dark grid background, mint arrow, coral and magenta enemies. Korean interface; also a tilt game, bullet-heaven or arena survivor.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -330,8 +330,8 @@ button:focus-visible{outline:none;box-shadow:inset 0 0 0 3px #fff}
   <section class="scr veil scroll" id="s-help" hidden>
     <div class="hd"><button class="back" id="bHelpBack">‹ 뒤로</button>
     <h2>플레이 방법</h2></div>
-    <p>폰을 기울이면 화살표가 그쪽으로 미끄러집니다. 센서를 못 쓰면 화면을 누른 채 끌거나, 방향키·WASD·마우스로 움직여요.</p>
-    <p>적에게 닿으면 바로 끝납니다. 공격은 육각형 아이템으로만 할 수 있어요. 3분을 버티면 보스가 나오고, 보스도 아이템으로 쓰러뜨립니다.</p>
+    <p>폰을 기울이면 화살표가 그쪽으로 미끄러집니다. 센서를 못 쓰면 화면을 누른 채 끌어서 움직여요. 컴퓨터에서는 마우스를 누르고 있으면 그쪽으로 움직여요.</p>
+    <p>적에게 닿으면 바로 끝납니다. 공격은 육각형 아이템으로만 할 수 있어요. 1분 30초를 버티면 보스가 나오고, 보스도 아이템으로 쓰러뜨립니다.</p>
     <p>시작할 때 고른 자세가 기준점이 됩니다. 앞뒤 각도가 안 맞으면 일시정지에서 기울기 재보정을 누르세요. 움직임이 둔하거나 예민하면 설정에서 감도를 1에서 10까지 바꿀 수 있어요.</p>
     <p>게임은 항상 가로입니다. 아이폰 제어 센터에서 세로 방향 고정을 켜 두면 기울이다가 화면이 돌아가지 않아요. 고정해도 게임은 가로로 나옵니다.</p>
     <h3>아이템</h3>
@@ -384,7 +384,7 @@ const CONFIG = {
   rarity: { c: 70, r: 25, l: 5 },
   filler: { xp: .3, score: 5000 },
   xpNeed: lv => Math.round(10 * Math.pow(lv, 1.45)),
-  xpStage: s => 1 + .08 * (s - 1) + .015 * (s - 1) ** 2,   // 스테이지별 XP 배율. 7장 레벨 목표(1판 6~8, 5판 18~22, 10판 35~40)에 맞춘 보정값
+  xpStage: s => 2.0 * (1 + .08 * (s - 1) + .015 * (s - 1) ** 2),   // 스테이지별 XP 배율. 라운드 1분 30초 기준으로 7장 레벨 목표(1판 6~8, 5판 18~22, 10판 35~40)에 맞춘 보정값
   level: { guard: .3 },
   enemies: {
     drifter:  { name: '드리프터', color: '#FF6B6B', r: 6, speed: 70, xp: 1, score: 10, w: 10, stage: 1, wobble: 10 },
@@ -399,9 +399,9 @@ const CONFIG = {
     blinker:  { name: '도약자', color: '#FF4F9A', r: 8, speed: 40, xp: 4, score: 50, w: 3, stage: 8, every: 2, warn: .6, near: [160, 220] },
     wall:     { name: '벽 대열', color: '#FF6B6B', r: 6, speed: 85, xp: 1, score: 10, w: .9, stage: 6, n: [12, 20], gap: 74 }
   },
-  spawn: { out: 20, warn: .4, safe: 100, cap: 180, newMul: 2, bossMul: 2.5, seg: 30, segSpeed: .04, stageSpeed: .05, intro: 1.4 },
+  spawn: { out: 20, warn: .4, safe: 100, cap: 180, newMul: 2, bossMul: 2.5, seg: 15, segSpeed: .04, stageSpeed: .05, intro: 1.4 },
   bulletR: 5,
-  waveTime: 180, special: [90, 150],
+  waveTime: 90, special: [45, 75],              // 라운드 길이(초)와 특수 웨이브 시점
   stages: [
     { bg: '#070B14', grid: '#13233A', from: 1.10, to: .60, sp: ['swarm*3', 'swarm*3 ring'] },
     { bg: '#08100F', grid: '#123A33', from: 1.00, to: .55, sp: ['swarm*2 charger*3', 'charger*5 swarm*2'] },
@@ -684,7 +684,7 @@ let UIZ = 1;
    6. 입력: 기울기, 터치, 키보드, 마우스
    ===================================================================== */
 const Input = {
-  x: 0, y: 0, keys: new Set(), ptr: null, listening: false, got: false,
+  x: 0, y: 0, ptr: null, listening: false, got: false,
   up: [0, 0, 1], zero: null, sum: [0, 0, 0], sumN: 0, touchOnly: false,
   get tilt() { return this.got && !this.touchOnly && save.settings.control === 'tilt'; },
 
@@ -718,11 +718,8 @@ const Input = {
     return [-(c[0] * ey[0] + c[1] * ey[1] + c[2] * ey[2]) * deg * gain, -(c[0] * ex[0] + c[1] * ex[1] + c[2] * ex[2]) * deg];
   },
   read() {         // -1~1 목표 속도 벡터
-    let x = 0, y = 0; const k = this.keys;
-    if (k.size) {
-      x = (k.has('r') ? 1 : 0) - (k.has('l') ? 1 : 0); y = (k.has('d') ? 1 : 0) - (k.has('u') ? 1 : 0);
-      const m = hypot(x, y); if (m > 1) { x /= m; y /= m; }
-    } else if (this.ptr) {
+    let x = 0, y = 0;
+    if (this.ptr) {
       const p = this.ptr, T = CONFIG.touch;
       if (p.touch) { x = p.x - p.ox; y = p.y - p.oy; const m = hypot(x, y); if (m < T.dead) x = y = 0; else { const q = min(1, m / T.radius) / m; x *= q; y *= q; } }
       else { x = p.x - P.x; y = p.y - P.y; const m = hypot(x, y); if (m < 4) x = y = 0; else { const q = min(1, m / T.mouseRange) / m; x *= q; y *= q; } }
@@ -742,16 +739,13 @@ async function requestTiltPermission() {
 }
 function listenTilt() { if (!Input.listening) { Input.listening = true; addEventListener('deviceorientation', Input.onTilt); } }
 
-const KEY = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd' };
 addEventListener('keydown', e => {
-  if (KEY[e.code] && G.state === 'play') { Input.keys.add(KEY[e.code]); e.preventDefault(); return; }
   if (e.repeat) return;
   if (G.state === 'level' && /^Digit[123]$/.test(e.code)) return pickCard(+e.code[5] - 1);
   if (e.code === 'Escape' || e.code === 'KeyP') { if (!$('s-dialog').hidden) $('dNo').click(); else if (G.state === 'play') pause(); else if (G.state === 'pause') resume(); else if (G.state === 'set' || G.state === 'help' || G.state === 'cos') goBack(); return; }
   if (DEBUG) debugKey(e.code);
 });
-addEventListener('keyup', e => { if (KEY[e.code]) Input.keys.delete(KEY[e.code]); });
-addEventListener('blur', () => { Input.keys.clear(); Input.ptr = null; });
+addEventListener('blur', () => { Input.ptr = null; });
 const ptrPos = e => { const x = e.clientX - innerWidth / 2, y = e.clientY - innerHeight / 2, a = View.rot * D2R, c = round(cos(a)), s = round(sin(a)), z = UIZ * View.k; return [(x * c + y * s) / z + W / 2, (y * c - x * s) / z + H / 2]; };
 cv.addEventListener('pointerdown', e => {
   if ((G.state !== 'play' && G.state !== 'calib') || Input.ptr) return;
@@ -1779,7 +1773,7 @@ const SCREENS = ['title', 'perm', 'pose', 'calib', 'level', 'pause', 'clear', 'o
 function show(state) {
   G.state = state; for (const s of SCREENS) $('s-' + s).hidden = s !== state;
   const inRun = G.running && state !== 'over' && state !== 'title'; $('hud').hidden = !inRun || state === 'set'; if (!inRun) { $('toast').hidden = true; $('slowfx').style.opacity = 0; HUD.force(); }
-  $('bPause').style.visibility = state === 'play' ? 'visible' : 'hidden'; if (state !== 'play') { $('warn').hidden = true; Input.ptr = null; Input.keys.clear(); } else if (G.phase === 'bossIntro') $('warn').hidden = false;
+  $('bPause').style.visibility = state === 'play' ? 'visible' : 'hidden'; if (state !== 'play') { $('warn').hidden = true; Input.ptr = null; } else if (G.phase === 'bossIntro') $('warn').hidden = false;
   if (!COARSE) $('s-' + state)?.querySelector('.pri')?.focus({ preventScroll: true });
   wake(state === 'play' || state === 'level' || state === 'calib'); HUD.draw();
 }
@@ -1799,7 +1793,7 @@ const cal = { t: 0, keep: false, wait: 0 };
 function calibrate(title, extra = '', keep = false) {
   cal.keep = keep; if (!keep) resize();            // 지금 들고 있는 방향 확인
   $('cH').textContent = title; $('newbies').innerHTML = extra; const c = $('s-calib').classList; c.toggle('veil', !!extra); c.toggle('mid', !!extra); const first = P.x < W * .5; c.toggle('low', !extra && first); c.toggle('high', !extra && !first);   // 재개할 때는 화살표를 가리지 않는 쪽에
-  cal.wait = 0; $('cPose').innerHTML = extra && Input.tilt ? poseArt(save.settings.pose) : ''; calText = ''; $('cP').textContent = Input.tilt ? keep ? '곧 이어집니다' : `폰을 ${CONFIG.tilt.pose[save.settings.pose].name} 들고 기다려 주세요` : COARSE ? '화면을 누른 채 끌면 움직여요' : '방향키나 마우스로 움직여요';
+  cal.wait = 0; $('cPose').innerHTML = extra && Input.tilt ? poseArt(save.settings.pose) : ''; calText = ''; $('cP').textContent = Input.tilt ? keep ? '곧 이어집니다' : `폰을 ${CONFIG.tilt.pose[save.settings.pose].name} 들고 기다려 주세요` : COARSE ? '화면을 누른 채 끌면 움직여요' : '마우스를 누르고 있으면 그쪽으로 움직여요';
   cal.t = 0; Input.beginCalib(); show('calib');
 }
 let calText = '';
