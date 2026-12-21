@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vector Drift</title>
-<meta name="claude:search" content="Vector Drift is a landscape survival action game with roguelike upgrades. The player steers a glowing arrow by tilting the phone, dragging a finger, or holding the mouse button, dodges swarms of neon shapes and picks up hexagon items that clear the screen. Ten three-minute stages each end in a boss, and credits unlock colors, costumes and trails. Dark grid background, mint arrow, coral and magenta enemies. Korean interface; also a tilt game, bullet-heaven or arena survivor.">
+<meta name="claude:search" content="Vector Drift is a landscape survival action game with roguelike upgrades. The player steers a glowing arrow by tilting the phone, dragging a finger, or holding the mouse button, dodges swarms of neon shapes and picks up hexagon items that clear the screen. Thirty 90-second stages in three acts each end in a boss, later ones remixed or fused, and credits unlock colors, costumes and trails. Dark grid background, mint arrow, coral and magenta enemies. Korean interface; also a tilt game, bullet-heaven or arena survivor.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -41,7 +41,8 @@ svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-
 #bPause{position:absolute;right:calc(8px + var(--sr));top:calc(6px + var(--st));width:48px;height:48px;display:grid;place-items:center;pointer-events:auto}
 #bPause i{width:16px;height:18px;border:solid var(--ink);border-width:0 5px;opacity:.85}
 #bossbar{position:absolute;left:calc(16px + var(--sl));right:calc(16px + var(--sr));top:calc(66px + var(--st));font-size:13px}
-#bossbar div{height:8px;margin-top:4px;background:#ffffff1c;transform:skewX(-24deg);overflow:hidden}
+#bossbar div{position:relative;height:8px;margin-top:4px;background:#ffffff1c;transform:skewX(-24deg);overflow:hidden}
+#bossbar div::after{content:"";position:absolute;top:0;bottom:0;left:var(--mk,-9px);width:3px;background:#070B14}
 #bossbar i,#bossbar s{display:block;height:100%;transform-origin:0 50%}
 #bossbar i{background:var(--red);margin-top:-8px}
 #bossbar s{background:#fff;opacity:.7;transition:transform .45s ease-out}
@@ -369,22 +370,22 @@ const CONFIG = {
     laser:  { name: '프리즘 레이저', color: '#B57BFF', w: 12, stage: 3, time: 2.5, width: 18, fork: 32, boss: 30, desc: '화살표가 가리키는 쪽으로 레이저를 쏴요' },
     chain:  { name: '연쇄 번개', color: '#F4FF5C', w: 10, stage: 4, jumps: 6, dist: 160, boss: 25, desc: '가까운 적부터 번개가 옮겨 다녀요' },
     mine:   { name: '잔상 지뢰', color: '#3DF5C8', w: 8, stage: 5, time: 6, gap: 0.3, life: 4, r: 14, blast: 70, boss: 12, desc: '지나간 자리에 지뢰가 깔려요' },
-    slow:   { name: '시간 감속', color: '#FFFFFF', w: 7, stage: 6, time: 5, mul: 0.4, desc: '적과 탄환만 느려져요' },
+    slow:   { name: '시간 감속', color: '#FFFFFF', w: 7, stage: 6, time: 5, mul: 0.4, desc: '적과 탄환만 느려져요. 또 먹으면 처음부터 다시 세요' },
     dart:   { name: '유도 화살', color: '#A8FF3D', w: 16, stage: 1, n: 6, speed: 430, turn: 8, life: 2.4, pierce: 3, hit: 8, boss: 8, desc: '적을 쫓아가는 화살이 흩어져 나가요' },
     boomer: { name: '부메랑', color: '#3DA9FF', w: 14, stage: 1, n: 1, speed: 640, out: .5, back: 720, loops: 3, r: 26, aim: 340, boss: 12, bossCd: .25, desc: '가까운 적에게 날아갔다 돌아오기를 세 번 해요' },
     well:   { name: '중력 우물', color: '#7C8CFF', w: 13, stage: 2, time: 2.2, r: 190, pull: 230, blast: 90, boss: 36, desc: '적이 몰린 곳에 생겨 빨아들인 뒤 터져요' },
-    ram:    { name: '오버드라이브', color: '#FFC9A3', w: 10, stage: 3, time: 4, speed: 1.35, r: 24, boss: 12, bossCd: .3, after: .6, desc: '4초 동안 무적. 빨라지고, 들이받으면 적이 터져요' },
+    ram:    { name: '오버드라이브', color: '#FFC9A3', w: 10, stage: 3, time: 4, speed: 1.35, r: 24, boss: 12, bossCd: .3, after: .6, desc: '4초 동안 무적. 빨라지고, 들이받으면 적이 터져요. 또 먹으면 4초부터 다시 세요' },
     decoy:  { name: '미끼 분신', color: '#E3B5FF', w: 11, stage: 4, time: 3.5, blast: 115, boss: 30, desc: '적이 분신을 쫓아가고, 분신은 마지막에 터져요' },
     meteor: { name: '유성우', color: '#FFE08A', w: 11, stage: 5, n: 9, gap: .2, warn: .35, r: 54, boss: 14, desc: '적이 있는 곳마다 유성이 떨어져요' }
   },
   up: { range: .15, luck: .015, supply: .6, dur: .15, magnet: 20, xp: .12, speed: .06, tough: .4, twin: [0, .2, .35], twinDelay: .4,
     shard: 3, cold: 1, coldR: 40, novaGap: .3, novaMul: .6, blade: 1, prism: 1, overJump: 3, overStem: 1, mineGap: .06, slowMul: [.4, .3, .2],
-    dart: 2, boomer: 1, well: .2, ram: 1, decoy: .2, meteor: 4 },
+    dart: 2, boomer: 1, well: .2, ram: .5, decoy: .2, meteor: 4 },
   baseDrop: .05,
   rarity: { c: 70, r: 25, l: 5 },
   filler: { xp: .3, score: 5000 },
   xpNeed: lv => Math.round(10 * Math.pow(lv, 1.45)),
-  xpStage: s => 2.0 * (1 + .08 * (s - 1) + .015 * (s - 1) ** 2),   // 스테이지별 XP 배율. 라운드 1분 30초 기준으로 7장 레벨 목표(1판 6~8, 5판 18~22, 10판 35~40)에 맞춘 보정값
+  xpStage: s => { const e = min(s, 10) - 1; return 2 * (1 + .08 * e + .015 * e * e) * (s <= 10 ? 1 : .33 * (1 - .025 * (s - 10))); },   // 스테이지별 XP 배율. 레벨 목표: 1판 6~8, 5판 18~22, 10판 35~40, 20판 약 55, 30판 약 72 (이때쯤 강화를 거의 다 찍음)
   level: { guard: .3 },
   enemies: {
     drifter:  { name: '드리프터', color: '#FF6B6B', r: 6, speed: 70, xp: 1, score: 10, w: 10, stage: 1, wobble: 10 },
@@ -399,7 +400,9 @@ const CONFIG = {
     blinker:  { name: '도약자', color: '#FF4F9A', r: 8, speed: 40, xp: 4, score: 50, w: 3, stage: 8, every: 2, warn: .6, near: [160, 220] },
     wall:     { name: '벽 대열', color: '#FF6B6B', r: 6, speed: 85, xp: 1, score: 10, w: .9, stage: 6, n: [12, 20], gap: 74 }
   },
-  spawn: { out: 20, warn: .4, safe: 100, cap: 180, newMul: 2, bossMul: 2.5, seg: 15, segSpeed: .04, stageSpeed: .05, intro: 1.4 },
+  spawn: { out: 20, warn: .4, safe: 100, cap: 180, newMul: 2, bossMul: 2.5, seg: 15, segSpeed: .04, stageSpeed: .05, lateSpeed: 0.03, intro: 1.4 },   // 적 속도: 10스테이지까지 +5%씩, 그 뒤로 +3%씩
+  elite: { from: 11, chance: 0.1, per: 0.015, act3: .04, guard: .35 },     // 단단한 적: 11스테이지부터 chance로 시작해 스테이지마다 per씩, 3막(21~)에 들어서며 act3만큼 더 늘어남. 테두리가 깨진 뒤 guard초 동안은 안 맞음
+  late: { groups: 0.08, groups3: .25, drop: .025, dropMin: .5, shield: 0.04, shieldMin: .3, bullet: 0.025, bulletMax: 1.5 },   // 11스테이지부터 스테이지마다: 한 번에 나오는 무리 +groups (3막에 groups3 더), 처치 시 아이템 드랍 -drop, 보호막이 나올 확률 -shield, 적 탄환·돌진 속도 +bullet
   bulletR: 5,
   waveTime: 90, special: [45, 75],              // 라운드 길이(초)와 특수 웨이브 시점
   stages: [
@@ -412,7 +415,28 @@ const CONFIG = {
     { bg: '#140D04', grid: '#3D2A10', from: .75, to: .40, sp: ['armor*7', 'walls2 charger*4'] },
     { bg: '#0F0612', grid: '#3B1244', from: .72, to: .38, sp: ['blinker*6', 'nest*2 swarm*3'] },
     { bg: '#050505', grid: '#262626', from: .68, to: .35, sp: ['walls4', 'swarm*4 gunner*3'], mul: { wall: 3 } },
-    { bg: '#0A0410', grid: 'rainbow', from: .65, to: .32, sp: ['walls4 lance*2', 'nest*2 blinker*5 ring'], mul: { lance: 1.6, ring: 1, fan: 1.2 } }
+    { bg: '#0A0410', grid: 'rainbow', from: .65, to: .32, sp: ['walls4 lance*2', 'nest*2 blinker*5 ring'], mul: { lance: 1.6, ring: 1, fan: 1.2 } },
+    /* 2막 11~20, 3막 21~30: 스테이지마다 생성 간격이 줄고 위험한 적의 비율이 늘어남 */
+    { bg: '#070F14', grid: '#1C3B4A', from: 0.64, to: 0.315, sp: ['blinker*6 ring', 'swarm*5 charger*3'], mul: { charger: 1.05, orbiter: 1.04, blinker: 1.05, gunner: 1.02, wall: 1.55, lance: 0.65, ring: 0.64, fan: 0.85 } },
+    { bg: '#071411', grid: '#1C4A3E', from: 0.63, to: 0.310, sp: ['walls2 charger*4', 'orbiter*6 swarm*2'], mul: { charger: 1.10, orbiter: 1.08, blinker: 1.10, gunner: 1.05, wall: 1.60, lance: 0.70, ring: 0.68, fan: 0.90 } },
+    { bg: '#0F0714', grid: '#3B1C4A', from: 0.62, to: 0.305, sp: ['gunner*4 armor*5', 'walls2 fan nest*2'], mul: { charger: 1.15, orbiter: 1.12, blinker: 1.15, gunner: 1.07, wall: 1.65, lance: 0.75, ring: 0.72, fan: 0.95 } },
+    { bg: '#140907', grid: '#4A251C', from: 0.61, to: 0.300, sp: ['walls2 fan nest*2', 'gunner*4 armor*5'], mul: { charger: 1.20, orbiter: 1.16, blinker: 1.20, gunner: 1.10, wall: 1.70, lance: 0.80, ring: 0.76, fan: 1.00 } },
+    { bg: '#0C1407', grid: '#2F4A1C', from: 0.60, to: 0.295, sp: ['orbiter*6 swarm*2', 'walls2 charger*4'], mul: { charger: 1.25, orbiter: 1.20, blinker: 1.25, gunner: 1.12, wall: 1.75, lance: 0.85, ring: 0.80, fan: 1.05 } },
+    { bg: '#070B14', grid: '#1C2B4A', from: 0.59, to: 0.290, sp: ['swarm*5 charger*3', 'blinker*6 ring'], mul: { charger: 1.30, orbiter: 1.24, blinker: 1.30, gunner: 1.15, wall: 1.80, lance: 0.90, ring: 0.84, fan: 1.10 } },
+    { bg: '#140F07', grid: '#4A391C', from: 0.58, to: 0.285, sp: ['swarm*4 ring', 'nest*2 blinker*4'], mul: { charger: 1.35, orbiter: 1.28, blinker: 1.35, gunner: 1.18, wall: 1.85, lance: 0.95, ring: 0.88, fan: 1.15 } },
+    { bg: '#14070F', grid: '#4A1C3B', from: 0.57, to: 0.280, sp: ['lance*2 fan', 'armor*8 orbiter*3'], mul: { charger: 1.40, orbiter: 1.32, blinker: 1.40, gunner: 1.20, wall: 1.90, lance: 1.00, ring: 0.92, fan: 1.20 } },
+    { bg: '#060607', grid: '#2A2A2E', from: 0.56, to: 0.275, sp: ['splitter*8 lance', 'walls4'], mul: { charger: 1.45, orbiter: 1.36, blinker: 1.45, gunner: 1.23, wall: 1.95, lance: 1.05, ring: 0.96, fan: 1.25 } },
+    { bg: '#0A0412', grid: 'rainbow', from: 0.55, to: 0.270, sp: ['walls4', 'splitter*8 lance'], mul: { charger: 1.50, orbiter: 1.40, blinker: 1.50, gunner: 1.25, wall: 2.00, lance: 1.10, ring: 1.00, fan: 1.30 } },
+    { bg: '#051112', grid: '#17484F', from: 0.54, to: 0.265, sp: ['armor*8 orbiter*3 walls4', 'lance*2 fan'], mul: { charger: 1.55, orbiter: 1.44, blinker: 1.55, gunner: 1.27, wall: 2.05, lance: 1.15, ring: 1.04, fan: 1.35 } },
+    { bg: '#05120A', grid: '#174F2E', from: 0.53, to: 0.260, sp: ['nest*2 blinker*4 blinker*6', 'swarm*4 ring'], mul: { charger: 1.60, orbiter: 1.48, blinker: 1.60, gunner: 1.30, wall: 2.10, lance: 1.20, ring: 1.08, fan: 1.40 } },
+    { bg: '#0A0512', grid: '#2C174F', from: 0.52, to: 0.255, sp: ['blinker*6 ring walls2', 'swarm*5 charger*3'], mul: { charger: 1.65, orbiter: 1.52, blinker: 1.65, gunner: 1.32, wall: 2.15, lance: 1.25, ring: 1.12, fan: 1.45 } },
+    { bg: '#120507', grid: '#4F1722', from: 0.51, to: 0.250, sp: ['walls2 charger*4 swarm*4', 'orbiter*6 swarm*2'], mul: { charger: 1.70, orbiter: 1.56, blinker: 1.70, gunner: 1.35, wall: 2.20, lance: 1.30, ring: 1.16, fan: 1.50 } },
+    { bg: '#0F1205', grid: '#414F17', from: 0.50, to: 0.245, sp: ['gunner*4 armor*5 walls4', 'walls2 fan nest*2'], mul: { charger: 1.75, orbiter: 1.60, blinker: 1.75, gunner: 1.38, wall: 2.25, lance: 1.35, ring: 1.20, fan: 1.55 } },
+    { bg: '#050612', grid: '#171E4F', from: 0.49, to: 0.240, sp: ['walls2 fan nest*2 blinker*6', 'gunner*4 armor*5'], mul: { charger: 1.80, orbiter: 1.64, blinker: 1.80, gunner: 1.40, wall: 2.30, lance: 1.40, ring: 1.24, fan: 1.60 } },
+    { bg: '#120A05', grid: '#4F2C17', from: 0.48, to: 0.235, sp: ['orbiter*6 swarm*2 walls2', 'walls2 charger*4'], mul: { charger: 1.85, orbiter: 1.68, blinker: 1.85, gunner: 1.43, wall: 2.35, lance: 1.45, ring: 1.28, fan: 1.65 } },
+    { bg: '#120512', grid: '#4D174F', from: 0.47, to: 0.230, sp: ['swarm*5 charger*3 swarm*4', 'blinker*6 ring'], mul: { charger: 1.90, orbiter: 1.72, blinker: 1.90, gunner: 1.45, wall: 2.40, lance: 1.50, ring: 1.32, fan: 1.70 } },
+    { bg: '#040404', grid: '#2E2E2E', from: 0.46, to: 0.225, sp: ['swarm*4 ring walls4', 'nest*2 blinker*4'], mul: { charger: 1.95, orbiter: 1.76, blinker: 1.95, gunner: 1.48, wall: 2.45, lance: 1.55, ring: 1.36, fan: 1.75 } },
+    { bg: '#08030E', grid: 'rainbow', from: 0.45, to: 0.220, sp: ['lance*2 fan blinker*6', 'armor*8 orbiter*3'], mul: { charger: 2.00, orbiter: 1.80, blinker: 2.00, gunner: 1.50, wall: 2.50, lance: 1.60, ring: 1.40, fan: 1.80 } }
   ],
   boss: { intro: 2, enrage: 90, enrageMul: 1.3, death: 1.5, flash: .06, xp: 20, score: 2000 },
   bosses: [
@@ -426,6 +450,36 @@ const CONFIG = {
     { id: 'blink', name: '블링크', hp: 520, r: 30, color: '#FF4F9A', every: 1.5, warn: .6, n: 8, bullet: 150, near: [140, 260] },
     { id: 'eclipse', name: '이클립스', hp: 580, r: 42, color: '#FFFFFF', speed: 42, cycle: 10, dark: 5, swarmEvery: 2.4 },
     { id: 'prime', name: '벡터 프라임', hp: 900, r: 38, color: '#FF3B5C', aim: .9, dash: 640, rest: 1.5, speed: 50, fanEvery: 2.8, phaseInv: 2, addsMax: 8 }
+  ],
+  /* 11~30스테이지 보스. phases: 차례로 쓰는 기본 보스 패턴(체력을 똑같이 나눠 가짐), mods: 덧붙는 공격, rate: 패턴 속도 */
+  mods: {
+    ring: { every: 4.5, n: 14, speed: 140, warn: .6 },        // 탄환 고리 (쏘기 전에 빛이 모임)
+    aim: { every: 2.4, n: 3, gap: 13, speed: 190 },           // 조준 3연발
+    burst: { step: .2, n: 12, speed: 150 },                   // 체력이 20% 깎일 때마다 이중 탄환 고리
+    summon: { every: 6, n: 2, max: 4, type: 'drifter' },      // 적 부르기 (화면 가장자리에서 예고 후 등장)
+    pull: { force: 60 }                                       // 플레이어를 보스 쪽으로 끌어당김
+  },
+  bossPlan: [
+    { name: '코어 블룸', color: '#FF8F8F', hp: 1700, phases: ['core'], rate: 1.2, mods: [{ k: 'ring', every: 3.5, n: 14 }, { k: 'aim', every: 2.6 }, { k: 'summon', type: 'charger', every: 7 }] },
+    { name: '트윈 랜스', color: '#FFB25C', hp: 760, phases: ['lance'], rate: 1.15, mods: [{ k: 'aim', every: 2.2 }] },
+    { name: '프랙탈', color: '#FF7AD0', hp: 1700, phases: ['tess'], rate: 1.15, mods: [{ k: 'burst' }, { k: 'ring', every: 5 }] },
+    { name: '더블 헤일로', color: '#D47CFF', hp: 1600, phases: ['halo'], rate: 1.12, mods: [{ k: 'summon', type: 'blinker', every: 6.5 }] },
+    { name: '포트리스', color: '#FF5A78', hp: 1200, phases: ['battery'], rate: 1.12, mods: [{ k: 'aim', every: 2 }] },
+    { name: '퀸 하이브', color: '#FF9A4D', hp: 1450, phases: ['hive'], rate: 1.12, mods: [{ k: 'summon', type: 'charger', every: 6 }] },
+    { name: '바스티온', color: '#E0A9A5', hp: 1450, phases: ['bulwark'], rate: 1.15, mods: [{ k: 'ring', every: 5.5, n: 14 }] },
+    { name: '미러 블링크', color: '#FF7AB8', hp: 1150, phases: ['blink'], rate: 1.15, mods: [{ k: 'aim', every: 2.2 }, { k: 'summon', type: 'orbiter', every: 6 }] },
+    { name: '블랙홀', color: '#C9D4FF', hp: 3000, phases: ['eclipse'], rate: 1.15, mods: [{ k: 'pull', force: 70 }, { k: 'aim', every: 2.6 }] },
+    { name: '벡터 프라임 Ⅱ', color: '#FF2E4F', hp: 2100, phases: ['prime'], rate: 1.15, mods: [{ k: 'ring', every: 4.5 }, { k: 'aim', every: 2.6 }] },
+    { name: '코로나', color: '#FFA08A', hp: 3800, phases: ['core', 'halo'], rate: 1.2, mods: [{ k: 'ring', every: 4.5 }, { k: 'summon', type: 'blinker', every: 6 }] },
+    { name: '레일건', color: '#FFC266', hp: 2000, phases: ['lance', 'battery'], rate: 1.2, mods: [{ k: 'aim', every: 2.4 }, { k: 'ring', every: 5 }] },
+    { name: '콜로니', color: '#FF8AD8', hp: 3200, phases: ['tess', 'hive'], rate: 1.25, mods: [{ k: 'burst', n: 14 }, { k: 'summon', type: 'charger', every: 5 }, { k: 'ring', every: 4.5 }] },
+    { name: '미라주', color: '#DD94FF', hp: 2600, phases: ['halo', 'blink'], rate: 1.28, mods: [{ k: 'summon', type: 'blinker', every: 3.5, max: 6 }, { k: 'aim', every: 2 }, { k: 'ring', every: 4.5 }] },
+    { name: '시타델', color: '#FF6E8A', hp: 1800, phases: ['battery', 'bulwark'], rate: 1.2, mods: [{ k: 'ring', every: 4.5, n: 16 }, { k: 'aim', every: 2.2 }] },
+    { name: '뉴 문', color: '#B8C6FF', hp: 4600, phases: ['hive', 'eclipse'], rate: 1.25, mods: [{ k: 'pull', force: 80 }, { k: 'summon', type: 'orbiter', every: 5 }, { k: 'aim', every: 2.6 }] },
+    { name: '램파트', color: '#EDBDB9', hp: 2700, phases: ['bulwark', 'lance'], rate: 1.2, mods: [{ k: 'burst' }, { k: 'aim', every: 2.6 }] },
+    { name: '글리치', color: '#FF8EC4', hp: 2700, phases: ['blink', 'tess'], rate: 1.22, mods: [{ k: 'ring', every: 4 }, { k: 'burst' }] },
+    { name: '이벤트 호라이즌', color: '#DCE3FF', hp: 5400, phases: ['eclipse', 'core'], rate: 1.22, mods: [{ k: 'pull', force: 75 }, { k: 'ring', every: 4.5, n: 16 }] },
+    { name: '벡터 제로', color: '#FFFFFF', hp: 3400, phases: ['prime'], rate: 1.2, mods: [{ k: 'ring', every: 4.5, n: 16 }, { k: 'aim', every: 2.6 }] }
   ],
   credit: { kills: 10, stage: 20, first: 50, ending: 300 },
   fx: { glow: .7, particles: 400, vfx: 340, shake: 4, shakeT: .15, hitstop: .05, grid: 48, cell: 64 },
@@ -519,7 +573,7 @@ class Pool {
   free(i) { const a = this.a, l = --this.n, t = a[i]; a[i] = a[l]; a[l] = t; }
   clear() { this.n = 0; }
 }
-const EP = new Pool(230, () => ({ type: '', def: null, x: 0, y: 0, vx: 0, vy: 0, kx: 0, ky: 0, r: 0, spd: 0, ang: 0, t: 0, st: 0, sT: 0, seed: 0, frozen: 0, slowT: 0, born: 0, hidden: false, dead: false, a: 0, b: 0, tx: 0, ty: 0 }));
+const EP = new Pool(230, () => ({ type: '', def: null, x: 0, y: 0, vx: 0, vy: 0, kx: 0, ky: 0, r: 0, spd: 0, ang: 0, t: 0, st: 0, sT: 0, seed: 0, frozen: 0, slowT: 0, born: 0, hidden: false, dead: false, a: 0, b: 0, tx: 0, ty: 0, elite: 0, ecd: 0 }));
 const BP = new Pool(320, () => ({ x: 0, y: 0, vx: 0, vy: 0, dead: false }));
 const PP = new Pool(CONFIG.fx.particles, () => ({ x: 0, y: 0, vx: 0, vy: 0, t: 0, d: 1, s: 1, a: 0, w: 0, c: '' }));
 const RP = new Pool(40, () => ({ x: 0, y: 0, r0: 0, r1: 0, t: 0, d: 1, c: '', w: 1 }));
@@ -562,6 +616,7 @@ let save = (() => {
     return merge(d, s);
   } catch { return defaults(); }
 })();
+if (save.best.clearedAll && save.best.stage < CONFIG.stages.length) save.best.clearedAll = false;     // 10스테이지 시절의 '전체 클리어'는 이어받지 않음
 const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { } };
 
 /* =====================================================================
@@ -845,19 +900,23 @@ function updateVfx(dt) {
 /* =====================================================================
    9. 적
    ===================================================================== */
-const speedMul = () => (1 + CONFIG.spawn.segSpeed * min(5, floor(min(G.stageT, CONFIG.waveTime - 1) / CONFIG.spawn.seg))) * (1 + CONFIG.spawn.stageSpeed * (G.stage - 1));
+const stageMul = n => 1 + CONFIG.spawn.stageSpeed * min(n - 1, 9) + CONFIG.spawn.lateSpeed * max(0, n - 10);
+const lateK = () => max(0, G.stage - 10);
+const bulletMul = () => min(CONFIG.late.bulletMax, 1 + CONFIG.late.bullet * lateK());
+const speedMul = () => (1 + CONFIG.spawn.segSpeed * min(5, floor(min(G.stageT, CONFIG.waveTime - 1) / CONFIG.spawn.seg))) * stageMul(G.stage);
 function spawnEnemy(type, x, y, born = 0) {
   if (EP.n >= CONFIG.spawn.cap + (type === 'splitlet' ? 40 : 0)) return null;
   const e = EP.get(); if (!e) return null; const d = CONFIG.enemies[type];
   e.type = type; e.def = d; e.x = x; e.y = y; e.vx = e.vy = e.kx = e.ky = 0; e.r = d.r; e.spd = d.speed * speedMul();
-  e.ang = atan2(P.y - y, P.x - x); e.t = 0; e.st = 0; e.sT = 0; e.seed = rnd(TAU); e.frozen = 0; e.slowT = 0; e.born = born; e.hidden = false; e.dead = false; e.a = e.b = 0;
+  e.ang = atan2(P.y - y, P.x - x); e.t = 0; e.st = 0; e.sT = 0; e.seed = rnd(TAU); e.frozen = 0; e.slowT = 0; e.born = born; e.hidden = false; e.dead = false; e.a = e.b = 0; e.ecd = 0;
+  const El = CONFIG.elite; e.elite = type !== 'nest' && G.stage >= El.from && rnd() < El.chance + El.per * (G.stage - El.from) + (G.stage > 20 ? El.act3 : 0) ? 1 : 0;
   if (type === 'orbiter') { e.a = atan2(y - P.y, x - P.x); e.b = rnd(...d.orbit); e.tx = rnd() < .5 ? 1 : -1; }
   if (type === 'gunner') { e.tx = clamp(x, SAFE.l + 30, W - SAFE.r - 30); e.ty = clamp(y, SAFE.t + V.hud + 4, H - SAFE.b - V.foot); e.sT = d.every * rnd(.5, .9); }
   if (type === 'nest') e.sT = d.every * .6;
   if (type === 'blinker') e.sT = d.every - d.warn;
   return e;
 }
-function fire(x, y, a, v) { const b = BP.get(); if (b) { b.x = x; b.y = y; b.vx = cos(a) * v; b.vy = sin(a) * v; b.dead = false; } }
+function fire(x, y, a, v) { const b = BP.get(); if (b) { v *= bulletMul(); b.x = x; b.y = y; b.vx = cos(a) * v; b.vy = sin(a) * v; b.dead = false; } }
 function steer(e, a, v, dt, k = 5) { const q = min(1, k * dt); e.vx += (cos(a) * v - e.vx) * q; e.vy += (sin(a) * v - e.vy) * q; e.ang = atan2(e.vy, e.vx); e.x += e.vx * dt; e.y += e.vy * dt; }
 const toP = e => atan2(P.y - e.y, P.x - e.x);
 function nearPoint(range, m = 30) {          // 플레이어에게서 range 만큼 떨어진 화면 안 위치
@@ -875,7 +934,7 @@ const AI = {
     const d = e.def;
     if (e.st === 0) { steer(e, toT(e), e.spd, dt); if (e.t > .7 && inField(e.x, e.y, 8) && hypot(TG.x - e.x, TG.y - e.y) < d.sight) { e.st = 1; e.sT = d.aim; e.vx = e.vy = 0; } }
     else if (e.st === 1) { e.sT -= dt; if (e.sT > d.lock) e.ang = toT(e); if (e.sT <= 0) { e.st = 2; e.sT = d.dist; } }
-    else if (e.st === 2) { const v = d.dash * dt; e.x += cos(e.ang) * v; e.y += sin(e.ang) * v; e.sT -= v; if (e.sT <= 0 || !inField(e.x, e.y, -8)) { e.x = clamp(e.x, 4, W - 4); e.y = clamp(e.y, 4, H - 4); e.st = 3; e.sT = d.rest; } }
+    else if (e.st === 2) { const v = d.dash * bulletMul() * dt; e.x += cos(e.ang) * v; e.y += sin(e.ang) * v; e.sT -= v; if (e.sT <= 0 || !inField(e.x, e.y, -8)) { e.x = clamp(e.x, 4, W - 4); e.y = clamp(e.y, 4, H - 4); e.st = 3; e.sT = d.rest; } }
     else { e.sT -= dt; if (e.sT <= 0) { e.st = 0; e.t = .4; } }
   },
   orbiter(e, dt) {
@@ -904,6 +963,7 @@ function updateEnemies(dt, edt) {
   const lure = G.decoy || P; TG.x = lure.x; TG.y = lure.y;
   for (let i = 0; i < EP.n; i++) {
     const e = EP.a[i]; if (e.dead) continue;
+    if (e.ecd > 0) e.ecd -= dt;
     if (e.frozen > 0) { e.frozen -= dt; if (e.frozen <= 0) { e.frozen = .001; kill(e); } continue; }
     const k = e.slowT > 0 ? (e.slowT -= dt, .5) : 1, d = edt * k;
     e.t += d;
@@ -935,7 +995,13 @@ function freeze(e) {
 }
 let popN = 0;
 function kill(e, quiet) {
-  if (e.dead || e.hidden) return false;
+  if (e.dead || e.hidden || e.ecd > 0) return false;
+  if (e.elite) {                                    // 단단한 적: 테두리만 깨지고 살아남음
+    e.elite = 0; e.ecd = CONFIG.elite.guard; addScore(e.def.score);
+    wave(e.x, e.y, e.r + 2, e.r + 22, .25, '#FFFFFF', 0, false, .8); sparks(e.x, e.y, '#FFFFFF', 4, 220, 0, TAU, 1.2); Snd.tone(1500, 900, .05, 'square', .04);
+    if (!e.frozen) { const a = atan2(e.y - P.y, e.x - P.x); e.kx = cos(a) * 140; e.ky = sin(a) * 140; }
+    return false;
+  }
   e.dead = true;
   const d = e.def, ice = e.frozen > 0;
   G.kills++; G.stageKills++; G.combo++; G.comboT = CONFIG.combo.window; G.maxCombo = max(G.maxCombo, G.combo);
@@ -946,7 +1012,7 @@ function kill(e, quiet) {
   if (ice) for (let i = 0; i < 3 * FXQ; i++) { const a = rnd(TAU), v = rnd(60, 180); vp(ICE, e.x, e.y, cos(a) * v, sin(a) * v, rnd(.3, .55), rnd(2.5, 5), '#BFE3F7', 2.4); }
   if (e.type === 'splitter') for (const s of [-1, 1]) { const a = e.ang + s * 1.4, c = spawnEnemy('splitlet', e.x + cos(a) * 9, e.y + sin(a) * 9, .25); if (c) { c.kx = cos(a) * 170; c.ky = sin(a) * 170; } }
   if (ice && S.coldChain) { const q = Grid.query(e.x, e.y, CONFIG.up.coldR); ring(e.x, e.y, 4, CONFIG.up.coldR, .25, '#7FD8FF', 1.5); for (let i = 0; i < q.length; i++) freeze(q[i]); }
-  if (!quiet && G.phase !== 'bossDead' && TP.n < CONFIG.token.max && rnd() < S.drop && inField(e.x, e.y, 14)) putToken(pickItem(), e.x, e.y);
+  if (!quiet && G.phase !== 'bossDead' && TP.n < CONFIG.token.max && rnd() < S.drop * max(CONFIG.late.dropMin, 1 - CONFIG.late.drop * lateK()) && inField(e.x, e.y, 14)) putToken(pickItem(), e.x, e.y);
   return true;
 }
 function addScore(v) { G.score += v; G.stageScore += v; }
@@ -1003,13 +1069,13 @@ function director(dt, edt) {
     if (G.spawnT <= 0) {
       const seg = min(5, floor(G.stageT / C.seg));
       let gap = lerp(st.from, st.to, seg / 5); if (G.stage === 1 && seg === 0) gap = C.intro; if (G.phase === 'boss') gap = st.from * C.bossMul;
-      G.spawnT += gap; if (EP.n + SP.n < C.cap) spawnGroup(pickGroup());
+      G.spawnT += gap; if (G.phase === 'wave') { const g = 1 + CONFIG.late.groups * lateK() + (G.stage > 20 ? CONFIG.late.groups3 : 0); for (let k = 0; k < floor(g) + (rnd() < g % 1 ? 1 : 0) && EP.n + SP.n < C.cap; k++) spawnGroup(pickGroup()); } else if (EP.n + SP.n < C.cap) spawnGroup(pickGroup());
     }
   }
   for (let i = SP.n - 1; i >= 0; i--) {
     const s = SP.a[i]; s.t += edt; if (s.t < s.d) continue;
     if (s.type === 'fan') for (let k = -2; k <= 2; k++) fire(s.x, s.y, atan2(P.y - s.y, P.x - s.x) + k * 14 * D2R, 165);
-    else { const e = spawnEnemy(s.type, s.x, s.y, s.inside ? .25 : 0); if (e && s.type === 'wall') { e.a = s.a; e.b = s.b; e.spd = CONFIG.enemies.wall.speed * (1 + CONFIG.spawn.stageSpeed * (G.stage - 1)); } }
+    else { const e = spawnEnemy(s.type, s.x, s.y, s.inside ? .25 : 0); if (e && s.type === 'wall') { e.a = s.a; e.b = s.b; e.spd = CONFIG.enemies.wall.speed * stageMul(G.stage); } }
     SP.free(i);
   }
 }
@@ -1019,7 +1085,7 @@ function director(dt, edt) {
    ===================================================================== */
 function pickItem() {
   let tot = 0; const l = [];
-  for (const id of ITEM_IDS) { const it = IT[id]; if (it.stage > G.stage || (id === 'shield' && P.shield >= CONFIG.player.maxShield)) continue; l.push([id, tot += it.w]); }
+  for (const id of ITEM_IDS) { const it = IT[id]; if (it.stage > G.stage || (id === 'shield' && P.shield >= CONFIG.player.maxShield)) continue; l.push([id, tot += it.w * (id === 'shield' ? max(CONFIG.late.shieldMin, 1 - CONFIG.late.shield * lateK()) : 1)]); }
   const r = rnd(tot); for (const [id, w] of l) if (r < w) return id; return 'nova';
 }
 function putToken(id, x, y, force) {
@@ -1050,11 +1116,11 @@ function activate(id, again) {
   else if (id === 'laser') { show1('flare', P.x, P.y, 90, .35, it.color); G.laser = stackTime(G.laser, it.time * S.dur); }
   else if (id === 'chain') chainLightning();
   else if (id === 'mine') { G.mine = stackTime(G.mine, it.time * S.dur); G.mineT = 0; }
-  else if (id === 'slow') { show1('clock', P.x, P.y, 170, 1.15, '#BFE8FF'); wave(P.x, P.y, 10, W, 1, '#7FD8FF', 10, false, .5); G.slow = stackTime(G.slow, it.time * S.dur); }
+  else if (id === 'slow') { show1('clock', P.x, P.y, 170, 1.15, '#BFE8FF'); wave(P.x, P.y, 10, W, 1, '#7FD8FF', 10, false, .5); G.slow = max(G.slow, it.time * S.dur); }        // 쌓이지 않고 처음부터 다시 셈
   else if (id === 'dart') for (let i = 0; i < S.darts; i++) { const d = DP.get(); if (!d) break; d.a = P.ang + (i + (again ? .5 : 0)) / S.darts * TAU; d.x = P.x; d.y = P.y; d.t = 0; d.scan = .1; d.hp = it.pierce; d.tg = null; d.hn = 0; }
   else if (id === 'boomer') for (let i = 0; i < S.boomers; i++) { const b = BM.get(); if (!b) break; b.off = i / S.boomers * TAU + (again ? Math.PI / 2 : 0); b.a = boomerAim() + b.off; b.x = P.x; b.y = P.y; b.t = 0; b.st = 0; b.loop = it.loops; b.cd = 0; b.spin = 0; b.hn = 0; }
   else if (id === 'well') { const w = WL.get(); if (w) { [w.x, w.y] = wellSpot(); w.t = 0; show1('flare', w.x, w.y, 80, .4, it.color); } }
-  else if (id === 'ram') { show1('flare', P.x, P.y, 110, .4, it.color); G.ram = stackTime(G.ram, S.ram * S.dur); }
+  else if (id === 'ram') { show1('flare', P.x, P.y, 110, .4, it.color); G.ram = max(G.ram, S.ram); }        // 무적이라 시간이 쌓이지 않고 처음부터 다시 셈
   else if (id === 'decoy') { if (again && G.decoy) G.decoy.t += it.time * .5; else { if (G.decoy) popDecoy(); G.decoy = { x: P.x, y: P.y, ang: P.ang, t: it.time * S.dur }; } }
   else if (id === 'meteor') for (let i = 0; i < S.meteors; i++) G.queue.push({ t: .05 + it.gap * i, k: 'meteor' });
   if (!again && S.twin && rnd() < S.twin) G.queue.push({ t: CONFIG.up.twinDelay, k: 'twin', id });
@@ -1195,18 +1261,29 @@ let boss = null;
 const bossQ = { x: 0, y: 0, d: 0 };
 function bossNearest(x, y) { bossQ.d = 1e9; if (boss) for (let i = 0; i < boss.np; i++) { const p = boss.parts[i], d = hypot(p.x - x, p.y - y) - p.r; if (d < bossQ.d) { bossQ.d = d; bossQ.x = p.x; bossQ.y = p.y; } } return bossQ; }
 const part = (b, x, y, r) => { const p = b.parts[b.np++] ||= { x: 0, y: 0, r: 0 }; p.x = x; p.y = y; p.r = r; };
+/* 이번 스테이지의 보스 구성 */
+function bossPlanOf(n) { if (n <= CONFIG.bosses.length) { const d = CONFIG.bosses[n - 1]; return { name: d.name, color: d.color, hp: d.hp, phases: [d.id], rate: 1, mods: [], tier: 0 }; } return { ...CONFIG.bossPlan[n - CONFIG.bosses.length - 1], tier: n > 20 ? 2 : 1 }; }
+const phaseDef = (plan, i) => { const d = CONFIG.bosses.find(b => b.id === plan.phases[i]); return plan.tier ? { ...d, color: plan.color } : d; };
+/* 다음 형태로: 체력을 새로 채우고, 잠깐 무적인 채로 가운데로 돌아가 자세를 바꿈 */
+function nextPhase(b) {
+  b.phase++; const def = b.def = phaseDef(b.plan, b.phase);
+  Object.assign(b, { r: def.r, hp: b.max, floor: 0, st: '', sT: 0, n: 0, a: 0, b: 0, c: 0, vx: 0, vy: 0, halo: null, dark: 0, slowT: 0, inv: true, shiftT: 1.6 });
+  BOSS[def.id].init?.(b); for (const m of b.mods) { m.t = 0; m.next = 1 - m.step; } BP.clear();
+  shake(7, .4); wave(b.x, b.y, 10, 200, .6, def.color, 30); Snd.warn(); toast(`${b.plan.name} · 형태가 바뀌어요`);
+}
+const bossFrac = () => boss ? (boss.plan.phases.length - 1 - boss.phase + max(0, boss.hp) / boss.max) / boss.plan.phases.length : 0;
 function hitBoss(d, sx, sy, soft) {
   const b = boss; if (!b || b.inv || b.dead) return;
   if (b.def.id === 'bulwark' && abs(angDiff(b.ang, atan2(sy - b.y, sx - b.x))) < b.def.arc / 2 * D2R) d *= b.def.cut;
   b.hp -= d; b.flash = CONFIG.boss.flash; if (!soft) Snd.bossHit();
   if (b.floor && b.hp < b.floor) b.hp = b.floor;
-  if (b.hp <= 0) bossDie();
+  if (b.hp <= 0) { if (b.phase < b.plan.phases.length - 1) nextPhase(b); else bossDie(); }
 }
 function startBoss() {
-  const def = CONFIG.bosses[G.stage - 1]; G.phase = 'bossIntro'; G.stageT = CONFIG.waveTime; SP.clear();
-  boss = { def, x: W / 2, y: -90, r: def.r, ang: Math.PI / 2, hp: def.hp, max: def.hp, parts: [], np: 0, t: 0, age: 0, st: '', sT: 0, slowT: 0, flash: 0, inv: true, dead: false, floor: 0, n: 0, a: 0, b: 0, c: 0, vx: 0, vy: 0, halo: null, dark: 0 };
+  const plan = bossPlanOf(G.stage), def = phaseDef(plan, 0), hp = plan.hp / plan.phases.length; G.phase = 'bossIntro'; G.stageT = CONFIG.waveTime; SP.clear();
+  boss = { plan, name: plan.name, phase: 0, shiftT: 0, charge: 0, mods: plan.mods.map(m => ({ ...CONFIG.mods[m.k], ...m, t: rnd(1), next: 1 - (m.step || CONFIG.mods[m.k].step || .2) })), def, x: W / 2, y: -90, r: def.r, ang: Math.PI / 2, hp, max: hp, parts: [], np: 0, t: 0, age: 0, st: '', sT: 0, slowT: 0, flash: 0, inv: true, dead: false, floor: 0, n: 0, a: 0, b: 0, c: 0, vx: 0, vy: 0, halo: null, dark: 0 };
   BOSS[def.id].init?.(boss); G.tokenT = min(G.tokenT, 2); G.forceT = 0; G.spawnT = 3;
-  $('wName').textContent = def.name; $('warn').hidden = false; $('warn').style.animation = 'none'; void $('warn').offsetWidth; $('warn').style.animation = ''; Snd.warn(); HUD.force();
+  $('wName').textContent = plan.name; $('warn').hidden = false; $('warn').style.animation = 'none'; void $('warn').offsetWidth; $('warn').style.animation = ''; Snd.warn(); HUD.force();
 }
 function bossDie() {
   const b = boss; b.dead = true; b.hp = 0; b.sT = 0; G.phase = 'bossDead'; G.t2 = 0; P.inv = 99; G.dark = 0; G.slow = 0;
@@ -1245,7 +1322,7 @@ function blinkLoop(b, dt, d) {
   if (b.sT <= 0) { ring(b.x, b.y, b.r, 4, .25, d.color, 3); b.x = b.a; b.y = b.b; b.st = 'idle'; b.sT = d.every; ring(b.x, b.y, 4, b.r * 2, .3, d.color, 3); const o = rnd(TAU); for (let i = 0; i < d.n; i++) fire(b.x, b.y, o + i / d.n * TAU, d.bullet); Snd.tone(900, 400, .1, 'square', .06); }
 }
 const BK = CONFIG.bosses[7], EC = CONFIG.bosses[8];
-function darkLoop(b, dt) { b.dark += dt; const on = b.dark % EC.cycle > EC.cycle - EC.dark; G.dark = clamp(G.dark + (on ? dt : -dt) * 1.8, 0, 1); if (on) { b.c -= dt; if (b.c <= 0) { b.c = EC.swarmEvery; if (EP.n < 130) spawnGroup('swarm'); } } else b.c = .6; }
+function darkLoop(b, dt) { b.darkUsed = true; b.dark += dt; const on = b.dark % EC.cycle > EC.cycle - EC.dark; G.dark = clamp(G.dark + (on ? dt : -dt) * 1.8, 0, 1); if (on) { b.c -= dt; if (b.c <= 0) { b.c = EC.swarmEvery; if (EP.n < 130) spawnGroup('swarm'); } } else b.c = .6; }
 const BOSS = {
   core: {
     init(b) { b.n = b.def.sats; },
@@ -1313,6 +1390,14 @@ const BOSS = {
     parts(b) { part(b, b.x, b.y, b.r * .74); if (b.halo) haloParts(b, b.halo); }
   }
 };
+/* 덧붙는 공격. 고리 중심이 플레이어 근처인 헤일로 형태에서는 쏘거나 끌어당기지 않음 */
+const MODS = {
+  ring(b, m, dt) { if (b.def.id === 'halo') return; m.t += dt; if (m.t > m.every - m.warn) b.charge = max(b.charge, (m.t - m.every + m.warn) / m.warn); if (m.t < m.every) return; m.t = 0; const o = rnd(TAU); for (let i = 0; i < m.n; i++) fire(b.x, b.y, o + i / m.n * TAU, m.speed); wave(b.x, b.y, b.r, b.r + 70, .35, b.def.color); Snd.tone(330, 160, .18, 'square', .07); },
+  aim(b, m, dt) { if (b.def.id === 'halo') return; m.t += dt; if (m.t < m.every) return; m.t = 0; const a = atan2(P.y - b.y, P.x - b.x), x = b.x + cos(a) * b.r * .7, y = b.y + sin(a) * b.r * .7; for (let i = 0; i < m.n; i++) fire(x, y, a + (i - (m.n - 1) / 2) * m.gap * D2R, m.speed); Snd.tone(620, 380, .08, 'square', .05); },
+  burst(b, m) { if (b.def.id === 'halo') return; while (b.hp > 0 && b.hp / b.max <= m.next) { m.next -= m.step; const o = rnd(TAU); for (let k = 0; k < 2; k++) for (let i = 0; i < m.n; i++) fire(b.x, b.y, o + (i + k * .5) / m.n * TAU, m.speed * (k ? .75 : 1)); shake(5, .2); wave(b.x, b.y, b.r, b.r + 90, .4, b.def.color, 16); } },
+  summon(b, m, dt) { m.t += dt; if (m.t < m.every) return; m.t = 0; for (let i = 0; i < m.n && countOf(m.type) < m.max; i++) spawnGroup(m.type); },
+  pull(b, m, dt) { if (b.def.id === 'halo' || P.dead) return; const dx = b.x - P.x, dy = b.y - P.y, d = hypot(dx, dy); if (d < b.r + 40) return; const v = m.force * dt; P.x = clamp(P.x + dx / d * v, 10, W - 10); P.y = clamp(P.y + dy / d * v, 10, H - 10); }
+};
 function updateBoss(dt, edt) {
   const b = boss; if (!b) return; const C = CONFIG.boss;
   if (b.flash > 0) b.flash -= dt;
@@ -1327,9 +1412,19 @@ function updateBoss(dt, edt) {
     if (b.sT >= C.death) { ring(b.x, b.y, 20, 420, .7, '#FFFFFF', 8); burst(b.x, b.y, b.def.color, 60, 420, 2); boss = null; P.inv = .5; stageCleared(); }
     return;
   }
-  b.age += dt; const rate = (b.age > C.enrage ? C.enrageMul : 1) * (b.slowT > 0 ? (b.slowT -= dt, IT.frost.slowMul) : 1);
-  if (b.age > C.enrage && !b.rage) { b.rage = true; toast('보스가 난폭해졌어요'); }
-  BOSS[b.def.id].upd(b, edt * rate); b.np = 0; BOSS[b.def.id].parts(b);
+  b.darkUsed = false; b.charge = 0;
+  if (b.shiftT > 0) {                                                          // 형태 바꾸는 중
+    b.shiftT -= dt; const ty = SAFE.t + (b.def.id === 'battery' ? V.fixedY : V.bossY), q = min(1, 2.5 * dt);
+    if (!b.halo) { b.x += (W / 2 - b.x) * q; b.y += (ty - b.y) * q; } else b.halo.a += dt * 2;
+    if (b.shiftT <= 0) b.inv = false;
+  } else {
+    b.age += dt; const rate = b.plan.rate * (b.age > C.enrage ? C.enrageMul : 1) * (b.slowT > 0 ? (b.slowT -= dt, IT.frost.slowMul) : 1);
+    if (b.age > C.enrage && !b.rage) { b.rage = true; toast('보스가 난폭해졌어요'); }
+    BOSS[b.def.id].upd(b, edt * rate);
+    if (!b.inv && boss === b) for (const m of b.mods) MODS[m.k](b, m, edt * rate);
+  }
+  if (!b.darkUsed) G.dark = max(0, G.dark - dt * 1.8);
+  b.np = 0; BOSS[b.def.id].parts(b);
 }
 
 /* =====================================================================
@@ -1358,13 +1453,14 @@ function hurt(src) {
     for (let i = 0; i < q.length; i++) { const e = q[i]; if (S.shockKill) kill(e); else { const a = atan2(e.y - P.y, e.x - P.x); e.kx = cos(a) * C.push; e.ky = sin(a) * C.push; } }
     wave(P.x, P.y, 12, r * 1.1, .4, '#FFD84D', 24); sparks(P.x, P.y, '#FFD84D', 18, 420); { const n = 17 + P.shield * 5; for (let i = 0; i < 6; i++) { const a = (i + .5) / 6 * TAU + G.t * .6, e = vp(EDGE_P, P.x + cos(a) * n, P.y + sin(a) * n, cos(a) * 190, sin(a) * 190, .6, n * .95, '#FFD84D', 2.4); if (e) e.a = a + Math.PI / 2; } } shake(6, .25); Snd.shieldBreak(); buzz(40); return;
   }
+  if (DEBUG && window.__vdDeath?.()) { P.inv = 1.2; return; }
   P.dead = true; G.phase = G.phase === 'bossDead' ? G.phase : 'dying'; G.dyingT = 1.1; burst(P.x, P.y, '#3DF5C8', 40, 380, 1.6); burst(P.x, P.y, '#E8FFF8', 20, 220, 1.2); ring(P.x, P.y, 6, 150, .6, '#3DF5C8', 5); shake(9, .4); Snd.die(); buzz(120);
 }
 function collidePlayer() {
   if (P.dead) return; const r = CONFIG.player.r, q = Grid.query(P.x, P.y, r);
   for (let i = 0; i < q.length; i++) { const e = q[i]; if (e.dead) continue; if (e.frozen > 0) kill(e); else if (!(e.born > 0)) { hurt(e); if (P.dead) return; } }
   for (let i = 0; i < BP.n; i++) { const b = BP.a[i]; if (!b.dead && hypot(b.x - P.x, b.y - P.y) < r + CONFIG.bulletR) { if (!(P.inv > 0)) { b.dead = true; hurt(null); if (P.dead) return; } } }
-  if (boss && G.phase === 'boss' && !(boss.def.id === 'prime' && boss.inv) && bossNearest(P.x, P.y).d < r) hurt(boss);
+  if (boss && G.phase === 'boss' && !(boss.inv && (boss.def.id === 'prime' || boss.shiftT > 0)) && bossNearest(P.x, P.y).d < r) hurt(boss);
 }
 
 /* =====================================================================
@@ -1417,6 +1513,8 @@ const ACH = {
   freeze_500: { text: '한 판에서 500마리 얼리기', goal: 500, now: p => p.freeze_in_run_best },
   chain_15: { text: '연쇄 번개 한 번으로 15마리', goal: 15, now: p => p.chain_best },
   nohit_stage: { text: '보호막을 잃지 않고 스테이지 클리어', goal: 0 },
+  clear_stage_20: { text: '스테이지 20 클리어', goal: 20, now: p => max(0, ...p.firstClears) },
+  clear_stage_30: { text: '스테이지 30 클리어', goal: 30, now: p => max(0, ...p.firstClears) },
   level_40: { text: '레벨 40 도달', goal: 40, now: p => p.level_best }
 };
 const COSMETICS = [
@@ -1440,6 +1538,7 @@ const COSMETICS = [
   { slot: 'costume', id: 'costume_crown', name: '왕관', ach: 'clear_stage_5', draw(c) { line(c, [-7, -6, -15, -7, -11.5, -3, -16, 0, -11.5, 3, -15, 7, -7, 6], true); c.globalAlpha *= .5; c.fill(); c.globalAlpha /= .5; c.stroke(); } },
   { slot: 'costume', id: 'costume_cape', name: '망토', price: 800, draw(c, g, t, v) { const w = sin(t * 7) * 2.5, l = 13 + v * 4; c.beginPath(); c.moveTo(-3, -5); c.quadraticCurveTo(-10, -7 + w, -4 - l, -7 - w * .6); c.quadraticCurveTo(-2 - l, w, -4 - l, 7 - w * .6); c.quadraticCurveTo(-10, 7 + w, -3, 5); c.closePath(); c.globalAlpha *= .5; c.fill(); c.globalAlpha /= .5; c.stroke(); } },
   { slot: 'costume', id: 'costume_frost', name: '서리 결정', ach: 'freeze_500', draw(c, g, t) { for (let i = 0; i < 3; i++) { const a = t * 1.1 + i / 3 * TAU, x = cos(a) * 15, y = sin(a) * 15; c.beginPath(); for (let k = 0; k < 3; k++) { const b = k / 3 * Math.PI + a; c.moveTo(x - cos(b) * 2.8, y - sin(b) * 2.8); c.lineTo(x + cos(b) * 2.8, y + sin(b) * 2.8); } c.stroke(); } } },
+  { slot: 'costume', id: 'costume_omega', name: '오메가 고리', ach: 'clear_stage_30', upright: true, draw(c, g, t) { c.lineWidth = 1.5; for (let k = 0; k < 3; k++) { const a = t * 1.4 + k / 3 * TAU, x = cos(a + 1.25) * 15, y = sin(a + 1.25) * 15; c.beginPath(); c.arc(0, 0, 15, a, a + 1.25); c.stroke(); c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(0, -2.8); c.lineTo(2.2, 0); c.lineTo(0, 2.8); c.lineTo(-2.2, 0); c.closePath(); c.fillStyle = '#fff'; c.fill(); c.restore(); } c.globalAlpha *= .5; c.beginPath(); c.arc(0, 0, 11, -t * 2, -t * 2 + 2); c.stroke(); c.globalAlpha /= .5; } },
   { slot: 'costume', id: 'costume_horn', name: '번개 뿔', ach: 'chain_15', draw(c) { for (const s of [-1, 1]) { line(c, [2, s * 4, 4, s * 9, 7, s * 8, 10, s * 14]); c.lineWidth = 2; c.stroke(); } } },
 
   { slot: 'trail', id: 'trail_basic', name: '기본 꼬리', price: 0, draw(c, T, g, t, s) { c.fillStyle = g; for (let k = 8; k > 0; k--) { if (k * 2 >= T.n) continue; const i = at(T, k * 2), f = 1 - k / 9; c.globalAlpha = .5 * f; c.beginPath(); c.arc(T.x[i], T.y[i], 5 * f * s + .6, 0, TAU); c.fill(); } c.globalAlpha = 1; } },
@@ -1449,6 +1548,7 @@ const COSMETICS = [
   { slot: 'trail', id: 'trail_heart', name: '하트', price: 300, draw(c, T, g, t, s) { c.fillStyle = g; motes(c, T, 7, 48, s, (x, y, f) => { const r = 3.6 * s * (.5 + f * .5); c.beginPath(); c.moveTo(x, y + r); c.bezierCurveTo(x - r * 2, y - r * .4, x - r * .7, y - r * 1.5, x, y - r * .4); c.bezierCurveTo(x + r * .7, y - r * 1.5, x + r * 2, y - r * .4, x, y + r); c.fill(); }); } },
   { slot: 'trail', id: 'trail_note', name: '음표', price: 300, draw(c, T, g, t, s) { c.fillStyle = c.strokeStyle = g; c.lineWidth = 1.4 * s; motes(c, T, 8, 48, s, (x, y) => { const r = 2.3 * s; c.beginPath(); c.ellipse(x, y, r * 1.2, r, -.4, 0, TAU); c.fill(); c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + r, y - r * 3.4); c.lineTo(x + r * 2.4, y - r * 2.5); c.stroke(); }); } },
   { slot: 'trail', id: 'trail_meteor', name: '유성', ach: 'nohit_stage', draw(c, T, g, t, s) { ribbon(c, T, 52, 13, g, .35, s); ribbon(c, T, 40, 5, '#FFFFFF', .8, s); } },
+  { slot: 'trail', id: 'trail_arc', name: '전류', ach: 'clear_stage_20', draw(c, T, g, t, s) { const n = min(T.n - 1, 40); if (n < 4) return; const sd = floor(t * 24); c.lineJoin = 'round'; c.lineCap = 'round'; for (const [w, a, col] of [[7, .28, g], [2, .95, '#FFFFFF']]) { c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = w * s; c.beginPath(); for (let k = 2; k <= n; k += 3) { const i = at(T, k), o = (hash(sd * 31 + k) - .5) * 13 * s * min(1, k / 10); c[k === 2 ? 'moveTo' : 'lineTo'](T.x[i] + o, T.y[i] - o * .7); } c.stroke(); } c.globalAlpha = 1; } },
   { slot: 'trail', id: 'trail_rainbow', name: '무지개', ach: 'level_40', draw(c, T, g, t, s) { ribbon(c, T, 56, 9, g, .75, s, t); } }
 ];
 const CO = Object.fromEntries(COSMETICS.map(c => [c.id, c]));
@@ -1456,7 +1556,7 @@ const equipped = () => { const e = save.cosmetics.equipped; return { color: CO[e
 /* 화살표 그리기 (게임, 타이틀, 꾸미기 미리보기, 목록 그림이 모두 사용) */
 function drawArrow(c, x, y, ang, k, eq, t, v = 0) {
   const g = eq.color.glow(t); c.save(); c.translate(x, y); c.scale(k, k); c.lineJoin = 'round'; c.lineCap = 'round';
-  const back = eq.costume.id === 'costume_cape' || eq.costume.id === 'costume_wing' || eq.costume.id === 'costume_crown';
+  const back = ['costume_cape', 'costume_wing', 'costume_crown', 'costume_omega'].includes(eq.costume.id);
   const deco = () => { c.save(); if (!eq.costume.upright) c.rotate(ang); c.strokeStyle = c.fillStyle = g; c.lineWidth = 1.4; eq.costume.draw(c, g, t, v); c.restore(); };
   const gr = c.createRadialGradient(0, 0, 2, 0, 0, 24); gr.addColorStop(0, rgba(g, .42)); gr.addColorStop(1, rgba(g, 0)); c.fillStyle = gr; c.beginPath(); c.arc(0, 0, 24, 0, TAU); c.fill();
   if (back) deco();
@@ -1498,6 +1598,7 @@ const Sprites = {
       this.tok[id] = [this.make(34, c => { this.glow(c, r, 33, col, .5); polyPath(c, 6, r + 2); c.fillStyle = '#0A0F1C'; c.fill(); c.fillStyle = rgba(col, .25); c.fill(); c.strokeStyle = col; c.lineWidth = 2.4; c.stroke(); }),
       this.make(12, c => { c.scale(.74, .74); c.translate(-12, -12); c.strokeStyle = '#fff'; c.lineWidth = 2.4; c.lineCap = 'round'; c.stroke(new Path2D(ICON[id])); })];
     }
+    this.ring = {}; for (const t in CONFIG.enemies) { const r = CONFIG.enemies[t].r + 4; this.ring[t] = this.make(r + 4, c => { c.strokeStyle = '#FFFFFF'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke(); c.fillStyle = '#FFFFFF'; for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + Math.PI / 4; c.beginPath(); c.arc(cos(a) * r, sin(a) * r, 2.2, 0, TAU); c.fill(); } }); }
     this.bullet = this.make(14, c => { this.glow(c, 5, 14, '#FF3B5C', .6); c.beginPath(); c.arc(0, 0, 5, 0, TAU); c.fillStyle = '#FF3B5C'; c.fill(); c.beginPath(); c.arc(0, 0, 2.6, 0, TAU); c.fillStyle = '#fff'; c.fill(); });
     this.ready = true;
   }
@@ -1686,6 +1787,9 @@ function drawBoss() {
   if (b.st === 'warn' && (d.id === 'blink' || d.id === 'prime')) { const k = 1 - max(0, b.sT) / BK.warn; ctx.beginPath(); ctx.arc(b.a, b.b, b.r * (1.6 - k * .6), 0, TAU); ctx.strokeStyle = rgba(d.color, .25 + .6 * k); ctx.lineWidth = 2; ctx.stroke(); }
   if (d.id === 'core') for (let i = 0; i < b.n; i++) { const a = b.a + i / d.sats * TAU; spr(Sprites.e.drifter, b.x + cos(a) * d.ring, b.y + sin(a) * d.ring, a); } base();
   if (b.halo) drawHalo(b.halo, b.flash > 0 ? '#FFFFFF' : d.color);
+  if (b.plan.mods.some(m => m.k === 'pull') && b.def.id !== 'halo' && !b.dead) { ctx.lineWidth = 2; for (let i = 0; i < 4; i++) { const k = ((G.t * .55 + i / 4) % 1), R = b.r + 12 + (1 - k) * 210; ctx.strokeStyle = rgba(d.color, .32 * k); ctx.setLineDash([14, 18]); ctx.lineDashOffset = G.t * 40 * (i % 2 ? 1 : -1); ctx.beginPath(); ctx.arc(b.x, b.y, R, 0, TAU); ctx.stroke(); } ctx.setLineDash([]); }
+  if (b.plan.tier && !b.halo && !b.dead) for (let i = 0; i < b.plan.tier; i++) { const R = b.r + 12 + i * 8, a = G.t * (i ? -.9 : .7); ctx.strokeStyle = rgba(d.color, .55); ctx.lineWidth = 1.6; ctx.setLineDash([R * .5, R * .28]); ctx.lineDashOffset = a * R; ctx.beginPath(); ctx.arc(b.x, b.y, R, 0, TAU); ctx.stroke(); ctx.setLineDash([]); for (let q = 0; q < 3; q++) { const t = a + q / 3 * TAU; ctx.save(); ctx.translate(b.x + cos(t) * R, b.y + sin(t) * R); ctx.rotate(t); line(ctx, [4, 0, -3, 3.5, -3, -3.5], true); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore(); } }
+  if (b.charge > 0) { const k = b.charge, R = b.r + 8 + (1 - k) * 46; ctx.beginPath(); ctx.arc(b.x, b.y, R, 0, TAU); ctx.strokeStyle = rgba('#FFFFFF', .25 + .65 * k); ctx.lineWidth = 2 + k * 2; ctx.stroke(); add(() => lit(b.x, b.y, b.r * 1.6, d.color, k * .7)); }
   ctx.save(); ctx.translate(b.x, b.y); if (b.flash > 0) { ctx.translate(rnd(-1.5, 1.5), rnd(-1.5, 1.5)); } if (b.inv && G.phase === 'boss') ctx.globalAlpha = .6; ctx.lineJoin = 'round'; BDRAW[d.id](b, col); ctx.restore();
 }
 function zig(l, seed, amp) { const dx = l.x2 - l.x1, dy = l.y2 - l.y1, m = hypot(dx, dy) || 1, n = max(2, round(m / 18)); ctx.beginPath(); ctx.moveTo(l.x1, l.y1); for (let i = 1; i < n; i++) { const t = i / n, o = (hash(seed + i) - .5) * amp; ctx.lineTo(l.x1 + dx * t - dy / m * o, l.y1 + dy * t + dx / m * o); } ctx.lineTo(l.x2, l.y2); ctx.stroke(); }
@@ -1709,11 +1813,13 @@ function drawWorld() {
     if (ice && e.frozen < .6) x += sin(G.t * 70) * 1.3; if (e.type === 'gunner' && e.sT < .35) k *= 1 + (.35 - e.sT) * .7; if (e.type === 'nest' && e.t > e.def.life - 3 && floor(e.t * 7) % 2) continue;
     if (G.slow > 0 && !ice && (e.vx || e.vy)) { ctx.globalAlpha = .3; spr(Sprites.e[e.type], x - e.vx * .11, e.y - e.vy * .11, e.ang, k); ctx.globalAlpha = .14; spr(Sprites.e[e.type], x - e.vx * .22, e.y - e.vy * .22, e.ang, k); ctx.globalAlpha = 1; }     // 시간 감속: 잔상
     spr((ice ? Sprites.f : Sprites.e)[e.type], x, e.y, e.ang, k);
+    if (e.elite) spr(Sprites.ring[e.type], x, e.y, G.t * 1.5 + e.seed, k);
+    else if (e.ecd > 0) { ctx.globalAlpha = e.ecd / CONFIG.elite.guard; spr(Sprites.ring[e.type], x, e.y, e.seed, k * (1.5 - e.ecd)); ctx.globalAlpha = 1; }
   }
   base(); drawBoss(); base();
-  for (let i = 0; i < BP.n; i++) spr(Sprites.bullet, BP.a[i].x, BP.a[i].y); base();
   /* 어둠 */
   if (G.dark > 0) { const g = ctx.createRadialGradient(0, 0, .34, 0, 0, .92); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, `rgba(0,0,0,${.9 * G.dark})`); g.addColorStop(1, `rgba(0,0,0,${.97 * G.dark})`); ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(W * .62, H * .95); ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore(); }
+  for (let i = 0; i < BP.n; i++) spr(Sprites.bullet, BP.a[i].x, BP.a[i].y); base();          // 탄환은 어둠 위에 그려 늘 보이게
   drawItems();
   if (!P.dead) {
     const eq = equipped(); drawAuraUnder(eq); eq.trail.draw(ctx, trail, eq.color.glow(G.t), G.t, 1);
@@ -1759,8 +1865,8 @@ const HUD = {
     this.set('lv', G.lv, v => $('lv').textContent = 'Lv ' + v);
     this.set('xp', (G.xp / CONFIG.xpNeed(G.lv)).toFixed(3), v => $('xpBar').style.transform = `scaleX(${v})`);
     this.set('sh', P.shield, v => [...$('shields').children].forEach((s, i, a) => s.classList.toggle('on', i >= a.length - v)));
-    this.set('bb', !!boss && !boss.dead, v => { $('bossbar').hidden = !v; if (v) $('bName').textContent = boss.def.name; });
-    if (boss) this.set('hp', max(0, boss.hp / boss.max).toFixed(3), v => { $('bHp').style.transform = $('bGhost').style.transform = `scaleX(${v})`; });
+    this.set('bb', !!boss && !boss.dead, v => { $('bossbar').hidden = !v; if (v) { $('bName').textContent = boss.name; const n = boss.plan.phases.length; $('bossbar').style.setProperty('--mk', n > 1 ? `${100 / n}%` : '-9px'); } });
+    if (boss) this.set('hp', bossFrac().toFixed(3), v => { $('bHp').style.transform = $('bGhost').style.transform = `scaleX(${v})`; });
     this.set('sl', G.slow > 0, v => $('slowfx').style.opacity = v ? 1 : 0);
   }
 };
@@ -1786,7 +1892,8 @@ function beginStage(n) {
   Object.assign(G, { stage: n, phase: 'wave', stageT: 0, spawnT: 1, stageScore: 0, stageKills: 0, combo: 0, comboT: 0, maxCombo: 0, hits: 0, tokenT: 2.5, sinceItem: 0, forceT: 0, slow: 0, ram: 0, decoy: null, blade: 0, bladeN: 0, laser: 0, mine: 0, stop: 0, shake: 0, dark: 0, xpBonus: 0 });
   G.queue.length = 0; boss = null; P.dead = false; P.inv = 0; P.vx = P.vy = 0; resetTrail(trail); if (S.reserve && P.shield === 0) P.shield = 1; HUD.force();
   const E = CONFIG.enemies, fresh = Object.entries(E).filter(([t, d]) => d.stage === n && d.w), it = ITEM_IDS.filter(i => IT[i].stage === n && n > 1);
-  calibrate('STAGE ' + n, fresh.map(([, d]) => `<div style="color:${d.color}"><span>새 적</span>${d.name}</div>`).concat(it.map(i => `<div style="color:${IT[i].color}"><span>새 아이템</span>${svg(i)}${IT[i].name}</div>`)).join(''));
+  const act = { 11: ['2막', '강화된 보스들이 돌아와요'], 21: ['3막', '보스 둘이 하나로 합쳐져요'] }[n];
+  calibrate('STAGE ' + n, (act ? [`<div style="color:#FFD84D"><span>${act[0]}</span>${act[1]}</div>`] : []).concat(n === CONFIG.elite.from ? ['<div style="color:#FFFFFF"><span>새 적</span>단단한 적</div>'] : []).concat(fresh.map(([, d]) => `<div style="color:${d.color}"><span>새 적</span>${d.name}</div>`).concat(it.map(i => `<div style="color:${IT[i].color}"><span>새 아이템</span>${svg(i)}${IT[i].name}</div>`))).join(''));
 }
 /* 0점 보정: 원형 게이지가 차는 동안 자세를 읽고, 끝나면 재개 */
 const cal = { t: 0, keep: false, wait: 0 };
@@ -1828,6 +1935,9 @@ function drawCards() {
   return out;
 }
 function openLevel(then) {
+  if (!UPGRADES.some(u => lvOf(u.id) < u.max && (!u.item || IT[u.item].stage <= G.stage))) {          // 강화를 다 찍었으면 멈추지 않고 점수로 받음
+    addScore(CONFIG.filler.score * G.pend); toast(`강화 완료 · 점수 +${fmt(CONFIG.filler.score * G.pend)}`); G.pend = 0; if (then === 'clear') showClear(); return;
+  }
   afterLevel = then; cards = drawCards(); cardsAt = performance.now(); Snd.level(); $('lvP').textContent = `Lv ${G.lv - G.pend + 1} · 하나를 고르세요`;
   $('cards').innerHTML = cards.map((u, i) => { const l = lvOf(u.id), [rn, rc] = RAR[u.rar]; return `<button class="card" data-i="${i}" style="--c:${rc};${u.item ? `--ic:${IT[u.item].color}` : ''}"><span class="i">${svg(u.icon || u.item || u.id)}</span><span class="r"><span>${rn}</span><span>${u.max ? (l ? `Lv${l} → Lv${l + 1}` : '새 강화') : ''}</span></span><span class="n">${u.item ? IT[u.item].name + ' · ' : ''}${u.name}</span><span class="v">${u.text || `${u.label} ${u.val(l)} → <b>${u.val(l + 1)}</b>`}</span></button>`; }).join('');
   show('level');
@@ -1962,7 +2072,7 @@ function debugKey(code) {
   const n = /^Digit(\d)$/.exec(code); if (n) { const s = +n[1] || 10; beginStage(s); show('play'); G.stageT = CONFIG.waveTime; startBoss(); }
   else if (code === 'KeyI') putToken(pickItem(), ...nearPoint([60, 120]), true); else if (code === 'KeyL') { gainXP(CONFIG.xpNeed(G.lv) - G.xp + .001); } else if (code === 'KeyG') { G.god = !G.god; toast('무적 ' + (G.god ? '켬' : '끔')); }
 }
-if (DEBUG) { $('dbg').hidden = false; window.__VD = { VP, WV, XP, safe: () => SAFE, chargerCap, countOf, choosePose, cal, DP, BM, WL, ST, IT, View, resize, G, P, S, EP, BP, TP, SP, PP, MP, Grid, CONFIG, UPGRADES, COSMETICS, Input, step, show, newRun, beginStage, startBoss, activate, spawnEnemy, spawnGroup, hitBoss, pickCard, calibrate, endRun, settle, kill, freeze, render, calcStats, boss: () => boss, save: () => save, cards: () => cards, skipGuard: () => cardsAt = 0, size: () => ({ W, H, Z }) }; }
+if (DEBUG) { $('dbg').hidden = false; window.__VD = { Sprites, bossFrac, bossPlanOf, VP, WV, XP, safe: () => SAFE, chargerCap, countOf, choosePose, cal, DP, BM, WL, ST, IT, View, resize, G, P, S, EP, BP, TP, SP, PP, MP, Grid, CONFIG, UPGRADES, COSMETICS, Input, step, show, newRun, beginStage, startBoss, activate, spawnEnemy, spawnGroup, hitBoss, pickCard, calibrate, endRun, settle, kill, freeze, render, calcStats, boss: () => boss, save: () => save, cards: () => cards, skipGuard: () => cardsAt = 0, size: () => ({ W, H, Z }) }; }
 
 /* =====================================================================
    20. 루프: 1/60초 고정 간격
